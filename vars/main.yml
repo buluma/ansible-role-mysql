@@ -15,14 +15,14 @@ _mysql_packages:
     - python2-mysql
   Alpine:
     - "{{ mysql_name }}"
-    - py-mysqldb
+    - py3-pymysql
   Amazon-2018:
     - "{{ mysql_name }}-server"
     - "{{ mysql_name }}-devel"
     - MySQL-python27
   Debian:
     - "{{ mysql_name }}-server"
-    - python3-mysqldb
+    - python3-pymysql
   Suse:
     - libmysqlclient-devel
     - "{{ mysql_name }}"

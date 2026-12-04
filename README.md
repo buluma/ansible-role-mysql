@@ -2,6 +2,8 @@
 
 Install and configure mysql on your system.
 
+Install the collections in `requirements.yml`. The role uses `ansible.mysql` releases below 6.0 so that the same role can manage MySQL and MariaDB.
+
 |GitHub|Issues|Pull Requests|Version|Downloads|
 |------|------|-------------|-------|---------|
 |[![github](https://github.com/buluma/ansible-role-mysql/actions/workflows/molecule.yml/badge.svg)](https://github.com/buluma/ansible-role-mysql/actions/workflows/molecule.yml)|[![Issues](https://img.shields.io/github/issues/buluma/ansible-role-mysql.svg)](https://github.com/buluma/ansible-role-mysql/issues/)|[![PullRequests](https://img.shields.io/github/issues-pr-closed-raw/buluma/ansible-role-mysql.svg)](https://github.com/buluma/ansible-role-mysql/pulls/)|[![Version](https://img.shields.io/github/release/buluma/ansible-role-mysql.svg)](https://github.com/buluma/ansible-role-mysql/releases/)|[![Ansible Role](https://img.shields.io/ansible/role/d/buluma/mysql)](https://galaxy.ansible.com/ui/standalone/roles/buluma/mysql/documentation)|
