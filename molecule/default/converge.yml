@@ -13,6 +13,6 @@
           collation: utf8_bin
       mysql_users:
         - name: my_user
-          password: my_pass
+          password: "{{ mysql_molecule_user_password }}"
           priv: "my_db.*:ALL"
           update_password: on_create

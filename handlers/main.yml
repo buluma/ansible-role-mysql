@@ -14,8 +14,14 @@
   ansible.mysql.mysql_user:
     login_unix_socket: "{{ mysql_socket }}"
     login_user: root
-    login_password: ""
+    login_password: "{{ mysql_root_password if _mysql_use_sha2_auth else '' }}"
+    check_implicit_admin: "{{ true if _mysql_use_sha2_auth else omit }}"
+    config_file: "{{ '' if _mysql_use_sha2_auth else omit }}"
     name: root
-    password: "{{ mysql_root_password }}"
+    password: "{{ mysql_root_password if not _mysql_use_sha2_auth else omit }}"
+    plugin: "{{ 'caching_sha2_password' if _mysql_use_sha2_auth and mysql_root_password | length > 0 else omit }}"
+    plugin_auth_string: "{{ mysql_root_password if _mysql_use_sha2_auth and mysql_root_password | length > 0 else omit }}"
+    salt: "{{ ([inventory_hostname, 'root', 'localhost'] | to_json | hash('sha256'))[:20]
+      if _mysql_use_sha2_auth and mysql_root_password | length > 0 else omit }}"
     state: present
   no_log: true

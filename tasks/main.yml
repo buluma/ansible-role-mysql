@@ -49,6 +49,12 @@
     state: started
     enabled: true
 
+- name: Read the installed MySQL server version
+  ansible.builtin.command: mysqld --version
+  register: _mysql_server_version
+  changed_when: false
+  when: mysql_name == 'mysql'
+
 - name: Flush handlers
   ansible.builtin.meta: flush_handlers
 
@@ -79,7 +85,12 @@
   ansible.mysql.mysql_user:
     name: "{{ item.name }}"
     state: present
-    password: "{{ item.password | default(omit) }}"
+    password: "{{ item.password | default(omit) if not _mysql_use_sha2_auth else omit }}"
+    plugin: "{{ 'caching_sha2_password' if _mysql_use_sha2_auth and item.password | default('') | length > 0 else omit }}"
+    plugin_auth_string: "{{ item.password if _mysql_use_sha2_auth and item.password | default('') | length > 0 else omit }}"
+    # A stable salt lets mysql_user compare the stored hash on later runs.
+    salt: "{{ ([inventory_hostname, item.name, item.host | default('localhost')] | to_json | hash('sha256'))[:20]
+      if _mysql_use_sha2_auth and item.password | default('') | length > 0 else omit }}"
     priv: "{{ item.priv | default(omit) }}"
     host: "{{ item.host | default(omit) }}"
     host_all: "{{ item.host_all | default(omit) }}"
