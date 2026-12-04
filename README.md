@@ -2,7 +2,7 @@
 
 Install and configure mysql on your system.
 
-Install the collections in `requirements.yml`. The role uses `ansible.mysql` releases below 6.0 so that the same role can manage MySQL and MariaDB.
+Install the collections in `requirements.yml`. The role uses `ansible.mysql` for MySQL servers and `ansible.mariadb` for MariaDB servers.
 
 |GitHub|Issues|Pull Requests|Version|Downloads|
 |------|------|-------------|-------|---------|

@@ -53,6 +53,16 @@
         login_unix_socket: "{{ mysql_socket }}"
         login_user: root
         login_password: "{{ mysql_root_password }}"
+      when: not _mysql_is_mariadb
+
+    - name: Try MariaDB root account
+      ansible.mariadb.mariadb_db:
+        name: my_test
+        state: present
+        login_unix_socket: "{{ mysql_socket }}"
+        login_user: root
+        login_password: "{{ mysql_root_password }}"
+      when: _mysql_is_mariadb
 
     - name: Verify the provisioned user can authenticate
       ansible.mysql.mysql_query:
@@ -63,6 +73,18 @@
         login_db: my_db
         query: SELECT 1
       no_log: true
+      when: not _mysql_is_mariadb
+
+    - name: Verify the provisioned MariaDB user can authenticate
+      ansible.mariadb.mariadb_query:
+        login_unix_socket: "{{ mysql_socket }}"
+        login_user: my_user
+        login_password: "{{ mysql_molecule_user_password }}"
+        config_file: ""
+        login_db: my_db
+        query: SELECT 1
+      no_log: true
+      when: _mysql_is_mariadb
 
   handlers:
     - name: Remove netstat
