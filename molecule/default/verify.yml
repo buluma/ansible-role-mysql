@@ -23,6 +23,20 @@
     netstat_package: "{{ _netstat_package[ansible_facts['os_family']] | default(_netstat_package['default']) }}"
 
   tasks:
+    - name: Detect the database engine through the role's shared probe
+      ansible.builtin.include_role:
+        name: buluma.mysql
+        tasks_from: detect_engine
+      vars:
+        mysql_probe_connection:
+          login_unix_socket: "{{ mysql_socket }}"
+          login_user: root
+          login_password: "{{ mysql_root_password }}"
+
+    - name: Verify the probe matches the configured server
+      ansible.builtin.assert:
+        that: "(mysql_engine_probe.engine == 'mariadb') == _mysql_is_mariadb"
+
     - name: Check PyMySQL is available to Ansible
       ansible.builtin.command:
         argv:
