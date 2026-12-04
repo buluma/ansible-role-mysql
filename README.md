@@ -2,7 +2,9 @@
 
 Install and configure mysql on your system.
 
-Install the collections in `requirements.yml`. The role uses `ansible.mysql` releases below 6.0 so that the same role can manage MySQL and MariaDB.
+Install the collections in `requirements.yml`. The role uses `ansible.mysql` for MySQL servers and `ansible.mariadb` for MariaDB servers.
+
+Other roles can include `buluma.mysql` with `tasks_from: detect_engine` to identify an existing server without provisioning it. Pass the database connection options in `mysql_probe_connection` and read `mysql_engine_probe.engine` for `mysql` or `mariadb`. The probe uses PyMySQL or mysqlclient on the managed host.
 
 |GitHub|Issues|Pull Requests|Version|Downloads|
 |------|------|-------------|-------|---------|
