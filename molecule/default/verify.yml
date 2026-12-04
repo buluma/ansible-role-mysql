@@ -54,6 +54,15 @@
         login_user: root
         login_password: "{{ mysql_root_password }}"
 
+    - name: Verify the provisioned user can authenticate
+      ansible.mysql.mysql_query:
+        login_unix_socket: "{{ mysql_socket }}"
+        login_user: my_user
+        login_password: my_pass
+        config_file: ""
+        login_db: my_db
+        query: SELECT 1
+
   handlers:
     - name: Remove netstat
       ansible.builtin.package:
