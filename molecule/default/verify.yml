@@ -23,6 +23,14 @@
     netstat_package: "{{ _netstat_package[ansible_facts['os_family']] | default(_netstat_package['default']) }}"
 
   tasks:
+    - name: Check PyMySQL is available to Ansible
+      ansible.builtin.command:
+        argv:
+          - "{{ ansible_facts['python']['executable'] }}"
+          - -c
+          - import pymysql
+      changed_when: false
+
     - name: Install netstat
       ansible.builtin.package:
         name: "{{ netstat_package }}"
